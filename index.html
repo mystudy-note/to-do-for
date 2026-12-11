@@ -1,0 +1,124 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToDo & Diary</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
+      <h1>My Study Note</h1>
+    </header>
+
+    <!-- ToDo追加フォーム -->
+    <section class="todo-section">
+      <h2>ToDo</h2>
+<p id="today-date"></p>
+      <form id="todo-form" class="todo-form">
+
+        <label for="todo-subject">教科</label>
+        <select id="todo-subject">
+          <option value="国語">国語</option>
+          <option value="数学">数学</option>
+          <option value="英語">英語</option>
+          <option value="理科">理科</option>
+          <option value="社会">社会</option>
+          <option value="その他" selected>その他</option>
+        </select>
+
+        <label for="todo-input">やること</label>
+        <div class="form-row">
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="100"
+            placeholder="やることを入力してください"
+            required
+          >
+          <button type="submit">追加</button>
+        </div>
+
+        <label for="todo-deadline">締め切り日</label>
+        <input id="todo-deadline" type="date">
+
+        <p class="reminder-note">
+          締め切り日の3日前に通知します。
+        </p>
+
+      </form>
+
+      <!-- ToDo一覧 -->
+      <div class="section-heading">
+        <h3>ToDo一覧</h3>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-message" class="empty-message">
+        ToDoはありません。
+      </p>
+    </section>
+
+    <!-- 日記機能 -->
+    <section class="diary-section">
+      <h2>日記</h2>
+
+      <p class="diary-description">
+        今日の出来事や勉強したことを書いてみましょう。
+      </p>
+
+      <form id="diary-form" class="diary-form">
+
+        <label for="diary-date">日付</label>
+        <input id="diary-date" type="date" required>
+
+        <label for="diary-title">タイトル</label>
+        <input
+          id="diary-title"
+          type="text"
+          maxlength="50"
+          placeholder="今日のタイトル"
+          required
+        >
+
+        <label for="diary-content">本文</label>
+        <textarea
+          id="diary-content"
+          rows="6"
+          maxlength="2000"
+          placeholder="今日あったことや感じたことを書いてみましょう。"
+          required
+        ></textarea>
+
+        <button type="submit" class="diary-save-button">
+          日記を保存
+        </button>
+
+      </form>
+
+      <!-- 保存した日記 -->
+      <div class="section-heading">
+        <h3>過去の日記</h3>
+      </div>
+
+      <div id="diary-list" class="diary-list"></div>
+
+      <p id="diary-empty-message" class="empty-message">
+        まだ日記はありません。
+      </p>
+
+    </section>
+
+    <footer>
+      データはこのブラウザに保存されます。
+    </footer>
+
+  </main>
+</body>
+</html>
